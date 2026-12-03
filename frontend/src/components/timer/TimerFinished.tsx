@@ -57,7 +57,7 @@ const TimerFinished = ({
           <button
             type="button"
             onClick={() => onAddMinute(timer.id)}
-            className="flex h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0b1022] text-[13px] font-medium text-white/85 transition hover:bg-white/[0.06]"
+            className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0b1022] text-[13px] font-medium text-white/85 transition hover:bg-white/[0.06]"
           >
             <Plus className="h-3.5 w-3.5 text-blue-400" /> 1 min
           </button>
@@ -65,7 +65,7 @@ const TimerFinished = ({
           <button
             type="button"
             onClick={() => onRestart(timer.id)}
-            className="flex h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0b1022] text-[13px] font-medium text-white/85 transition hover:bg-white/[0.06]"
+            className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0b1022] text-[13px] font-medium text-white/85 transition hover:bg-white/[0.06]"
           >
             <RotateCcw className="h-3.5 w-3.5 text-blue-400" /> Restart
           </button>
@@ -74,7 +74,7 @@ const TimerFinished = ({
         <button
           type="button"
           onClick={() => onDismiss()}
-          className="flex h-11 items-center justify-center rounded-xl border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:opacity-90"
+          className="flex h-11 cursor-pointer items-center justify-center rounded-xl border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:opacity-90"
         >
           Dismiss
         </button>

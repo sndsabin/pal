@@ -29,7 +29,7 @@ const ErrorPage = ({ error, onRetry }: Props) => {
           <button
             type="button"
             onClick={handleReload}
-            className="mt-6 flex w-full max-w-[220px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 py-3 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:opacity-90 focus:outline-none"
+            className="mt-6 flex w-full max-w-[220px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 py-3 text-sm font-medium text-white shadow-lg shadow-blue-500/20 transition hover:opacity-90 focus:outline-none"
           >
             <RefreshCcw className="h-4 w-4 shrink-0" />
             <span>Reload</span>

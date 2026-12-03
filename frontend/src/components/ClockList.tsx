@@ -49,7 +49,7 @@ const TrackedLocationsList = ({ locations, weatherData, temperatureFormat, onDel
                   </span>{" "}
                   <button
                     onClick={() => onDelete(location.id)}
-                    className="p-0.5 text-white/80 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-400"
+                    className="cursor-pointer p-0.5 text-white/80 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-400"
                     title="Remove"
                   >
                     <svg

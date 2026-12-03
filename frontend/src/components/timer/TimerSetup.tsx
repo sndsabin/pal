@@ -65,7 +65,7 @@ const TimerSetup = ({ onStart }: Props) => {
                   setMinutes(preset);
                   setSeconds(0);
                 }}
-                className={`h-6 rounded-full border px-2.5 text-[11px] font-medium transition ${
+                className={`h-6 cursor-pointer rounded-full border px-2.5 text-[11px] font-medium transition ${
                   isActive
                     ? "border-blue-400/50 bg-blue-500/15 text-blue-100"
                     : "border-white/10 bg-white/[0.06] text-blue-200/85 hover:bg-white/10"
@@ -83,7 +83,7 @@ const TimerSetup = ({ onStart }: Props) => {
           type="button"
           aria-label="Start timer"
           disabled={duration === 0}
-          className={`flex h-[54px] w-[54px] items-center justify-center rounded-full border border-white/20 text-white transition ${
+          className={`flex h-[54px] w-[54px] cursor-pointer items-center justify-center rounded-full border border-white/20 text-white transition ${
             duration > 0
               ? "bg-gradient-to-r from-blue-600 to-indigo-600 shadow-lg shadow-blue-500/25 hover:opacity-90"
               : "cursor-not-allowed bg-white/10 text-white/30"

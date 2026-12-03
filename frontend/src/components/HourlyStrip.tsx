@@ -47,7 +47,7 @@ const HourlyStrip = ({ hourlyWeather, hour12, locationTimezone }: Props) => {
         aria-label="Earlier hours"
         disabled={!canScrollBack}
         onClick={() => scrollPage(-1)}
-        className="flex h-10 w-6 shrink-0 items-center justify-center rounded-full text-blue-100/90 transition hover:text-white disabled:opacity-30 disabled:hover:text-blue-100/90"
+        className="flex h-10 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-blue-100/90 transition hover:text-white disabled:opacity-30 disabled:hover:text-blue-100/90"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -96,7 +96,7 @@ const HourlyStrip = ({ hourlyWeather, hour12, locationTimezone }: Props) => {
         aria-label="Later hours"
         disabled={!canScrollForward}
         onClick={() => scrollPage(1)}
-        className="flex h-10 w-6 shrink-0 items-center justify-center rounded-full text-blue-100/90 transition hover:text-white disabled:opacity-30 disabled:hover:text-blue-100/90"
+        className="flex h-10 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-blue-100/90 transition hover:text-white disabled:opacity-30 disabled:hover:text-blue-100/90"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

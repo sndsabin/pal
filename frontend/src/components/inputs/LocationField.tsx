@@ -125,7 +125,7 @@ const LocationField = ({
                         handleLocationSelect(location);
                       }}
                       onMouseEnter={() => setHighlightedIndex(index)}
-                      className={`flex w-full items-center px-3.5 py-2.5 text-left transition ${
+                      className={`flex w-full cursor-pointer items-center px-3.5 py-2.5 text-left transition ${
                         isHighlighted ? "bg-white/[0.08]" : "hover:bg-white/[0.05]"
                       }`}
                     >

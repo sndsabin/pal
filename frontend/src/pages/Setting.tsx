@@ -98,7 +98,7 @@ const Setting = () => {
       <div className="mb-6 flex shrink-0 items-center justify-between">
         <button
           onClick={() => navigate("/")}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
         >
           <ArrowLeft className="h-4 w-4 text-white" />
         </button>
@@ -124,7 +124,7 @@ const Setting = () => {
                 onClick={() =>
                   updateUserPreference("time_format", TimeFormatOption.TimeFormat12Hour)
                 }
-                className={`rounded-lg py-2 text-xs font-medium transition ${
+                className={`cursor-pointer rounded-lg py-2 text-xs font-medium transition ${
                   userPreference?.time_format === "12hr"
                     ? "bg-white/20 text-white shadow"
                     : "text-blue-200/60 hover:text-white"
@@ -138,7 +138,7 @@ const Setting = () => {
                 onClick={() =>
                   updateUserPreference("time_format", TimeFormatOption.TimeFormat24Hour)
                 }
-                className={`rounded-lg py-2 text-xs font-medium transition ${
+                className={`cursor-pointer rounded-lg py-2 text-xs font-medium transition ${
                   userPreference?.time_format === "24hr"
                     ? "bg-white/20 text-white shadow"
                     : "text-blue-200/60 hover:text-white"
@@ -166,7 +166,7 @@ const Setting = () => {
                     TemperatureFormatOption.TemperatureFormatCelcius,
                   )
                 }
-                className={`rounded-lg py-2 text-xs font-medium transition ${
+                className={`cursor-pointer rounded-lg py-2 text-xs font-medium transition ${
                   userPreference?.temperature_format === "c"
                     ? "bg-white/20 text-white shadow"
                     : "text-blue-200/60 hover:text-white"
@@ -184,7 +184,7 @@ const Setting = () => {
                     TemperatureFormatOption.TemperatureFormatFahrenheit,
                   )
                 }
-                className={`rounded-lg py-2 text-xs font-medium transition ${
+                className={`cursor-pointer rounded-lg py-2 text-xs font-medium transition ${
                   userPreference?.temperature_format === "f"
                     ? "bg-white/20 text-white shadow"
                     : "text-blue-200/60 hover:text-white"
@@ -211,7 +211,7 @@ const Setting = () => {
                 aria-checked={userPreference?.alert_sound}
                 aria-label="Alert sound"
                 onClick={() => updateUserPreference("alert_sound", !userPreference?.alert_sound)}
-                className={`relative h-5 w-9 rounded-full transition ${
+                className={`relative h-5 w-9 cursor-pointer rounded-full transition ${
                   userPreference?.alert_sound
                     ? "bg-gradient-to-r from-blue-600 to-indigo-600"
                     : "bg-white/15"
@@ -247,7 +247,7 @@ const Setting = () => {
           onClick={handleSave}
           type="button"
           disabled={isSaving || !canSave}
-          className={`flex w-full items-center justify-center rounded-xl border border-white/20 py-3 text-sm font-medium text-white shadow-lg transition ${
+          className={`flex w-full cursor-pointer items-center justify-center rounded-xl border border-white/20 py-3 text-sm font-medium text-white shadow-lg transition ${
             !isSaving && canSave
               ? "bg-gradient-to-r from-blue-600 to-indigo-600 shadow-blue-500/20 hover:opacity-90"
               : "cursor-not-allowed bg-white/10 text-white/30"
