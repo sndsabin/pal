@@ -90,17 +90,7 @@ export const formatTimeAgo = (timestamp: string) => {
 
 export const zeroPad = (val: number) => String(val).padStart(2, "0");
 
-export const formatDuration = (s: number) => {
-  const hours = Math.floor(s / 3600);
-  const minutes = Math.floor((s % 3600) / 60);
-  const seconds = Math.floor(s % 60);
-
-  return hours > 0
-    ? `${hours}:${zeroPad(minutes)}:${zeroPad(seconds)}`
-    : `${minutes}:${zeroPad(seconds)}`;
-};
-
-export const formatCountdown = (s: number) => {
+export const formatDuration = (s: number, padMinutes = true) => {
   // clamp to zero if s is negative.
   const totalSeconds = Math.max(0, Math.floor(s));
 

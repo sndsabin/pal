@@ -2,7 +2,7 @@ import { Bell, Plus, RotateCcw } from "lucide-react";
 import { DateTime } from "luxon";
 
 import TimerRing from "./TimerRing";
-import { formatClockTime, formatCountdown, formatDuration } from "../../time";
+import { formatClockTime, formatDuration } from "../../time";
 
 import { TONE_AMBER } from "../../constants";
 
@@ -36,10 +36,10 @@ const TimerFinished = ({
 
         <div
           role="timer"
-          aria-label={`${formatCountdown(nowInSeconds - finishedAt)} over`}
+          aria-label={`${formatDuration(nowInSeconds - finishedAt, false)} over`}
           className="mt-2 text-2xl leading-none font-light text-amber-300 tabular-nums"
         >
-          +{formatCountdown(nowInSeconds - finishedAt)}
+          +{formatDuration(nowInSeconds - finishedAt)}
         </div>
       </TimerRing>
 

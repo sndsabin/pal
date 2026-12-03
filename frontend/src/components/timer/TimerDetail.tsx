@@ -2,7 +2,7 @@ import { DateTime } from "luxon";
 import { Bell, Pause, Play, X } from "lucide-react";
 
 import TimerRing from "./TimerRing";
-import { formatClockTime, formatCountdown } from "../../time";
+import { formatClockTime, formatDuration } from "../../time";
 
 import { TimerStatus, type Timer } from "../../types";
 
@@ -41,7 +41,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
       <TimerRing fraction={remainingSeconds / timer.duration} tone="blue">
         <div
           role="timer"
-          aria-label={`${timer.name} timer, ${formatCountdown(remainingSeconds)} left`}
+          aria-label={`${timer.name} timer, ${formatDuration(remainingSeconds)} left`}
           className="flex flex-col items-center"
         >
           <div className="max-w-[110px] truncate text-[11px] font-medium tracking-[0.18em] text-blue-200/70 uppercase">
@@ -53,7 +53,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
               isPaused ? "text-white/50" : "text-white/90"
             }`}
           >
-            {formatCountdown(remainingSeconds)}
+            {formatDuration(remainingSeconds)}
           </div>
 
           <div className="mt-1.5 flex items-center gap-1 text-xs text-blue-100/80">
