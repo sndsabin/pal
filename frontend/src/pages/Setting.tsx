@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Bell, Loader2 } from "lucide-react";
+import { ArrowLeft, Bell, ExternalLink, Loader2 } from "lucide-react";
 
 import ErrorCard from "../components/ErrorCard";
 import LocationField from "../components/inputs/LocationField";
@@ -66,6 +66,11 @@ const Setting = () => {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleReportIssue = () => {
+    const REPORT_ISSUE_URL = "https://github.com/sndsabin/pal/issues/new";
+    api.openUrl(REPORT_ISSUE_URL).catch(reportError);
   };
 
   useEffect(() => {
@@ -249,6 +254,15 @@ const Setting = () => {
           }`}
         >
           {isSaving ? <Loader2 size={13} className="animate-spin" /> : "Save"}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleReportIssue}
+          className="mt-2 flex h-4 w-full cursor-pointer items-center justify-center gap-1.5 text-xs text-blue-200/80 transition hover:text-white"
+        >
+          Report an issue
+          <ExternalLink className="h-[11px] w-[11px]" />
         </button>
       </div>
     </div>
