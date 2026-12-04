@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	_ "time/tzdata" // embed the IANA timezone as a fallback when system timezon data is unavailable
+	_ "time/tzdata" // embed the IANA timezone as a fallback when system timezone data is unavailable
 )
 
 func ToWeather(data *WttrResponse) (*WeatherResponse, error) {
