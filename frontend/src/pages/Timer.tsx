@@ -240,7 +240,7 @@ const Timer = () => {
                         ? handlePauseTimerAction(timer.id)
                         : handleStartTimerAction(timer.id);
                     }}
-                    className="flex h-[30px] w-[30px] items-center justify-center rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20"
+                    className="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20"
                   >
                     {isRunning ? (
                       <Pause className="h-[13px] w-[13px]" fill="currentColor" />
@@ -254,7 +254,7 @@ const Timer = () => {
                     aria-label={`Delete ${timer.name} timer`}
                     title="Delete"
                     onClick={() => handleDeleteTimerAction(timer.id)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-blue-200/60 transition hover:text-white"
+                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-blue-200/60 transition hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

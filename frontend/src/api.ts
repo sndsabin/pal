@@ -1,4 +1,4 @@
-import { Events } from "@wailsio/runtime";
+import { Browser, Events } from "@wailsio/runtime";
 import {
   SearchLocation,
   GetHomeLocation,
@@ -84,5 +84,8 @@ export const api = {
 
     // cleanup
     return unsubscribe;
+  },
+  openUrl: async (url: string) => {
+    return Browser.OpenURL(url);
   },
 };

@@ -50,7 +50,7 @@ const Add = () => {
       <div className="mb-6 flex shrink-0 items-center justify-between">
         <button
           onClick={() => navigate("/")}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
         >
           <ArrowLeft className="h-4 w-4 text-white" />
         </button>
@@ -82,7 +82,7 @@ const Add = () => {
             onClick={handleSaveAction}
             type="button"
             disabled={isSaving || !canSave}
-            className={`flex w-full items-center justify-center rounded-xl border border-white/20 py-3 text-sm font-medium text-white shadow-lg transition ${
+            className={`flex w-full cursor-pointer items-center justify-center rounded-xl border border-white/20 py-3 text-sm font-medium text-white shadow-lg transition ${
               !isSaving && canSave
                 ? "bg-gradient-to-r from-blue-600 to-indigo-600 shadow-blue-500/20 hover:opacity-90"
                 : "cursor-not-allowed bg-white/10 text-white/30"

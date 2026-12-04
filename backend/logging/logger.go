@@ -35,8 +35,14 @@ func New(logDir string) (*Logger, error) {
 		return nil, fmt.Errorf("error creating log file: %w", err)
 	}
 
+	writers := []io.Writer{file}
+	if _, err := os.Stdout.Stat(); err == nil {
+		// only append stdout if it's available
+		writers = append(writers, os.Stdout)
+	}
+
 	logger := slog.New(slog.NewTextHandler(
-		io.MultiWriter(os.Stdout, file),
+		io.MultiWriter(writers...),
 		&slog.HandlerOptions{
 			Level: slog.LevelInfo,
 		}),

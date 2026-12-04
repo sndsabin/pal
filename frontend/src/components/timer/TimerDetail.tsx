@@ -2,7 +2,7 @@ import { DateTime } from "luxon";
 import { Bell, Pause, Play, X } from "lucide-react";
 
 import TimerRing from "./TimerRing";
-import { formatClockTime, formatCountdown } from "../../time";
+import { formatClockTime, formatDuration } from "../../time";
 
 import { TimerStatus, type Timer } from "../../types";
 
@@ -41,7 +41,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
       <TimerRing fraction={remainingSeconds / timer.duration} tone="blue">
         <div
           role="timer"
-          aria-label={`${timer.name} timer, ${formatCountdown(remainingSeconds)} left`}
+          aria-label={`${timer.name} timer, ${formatDuration(remainingSeconds)} left`}
           className="flex flex-col items-center"
         >
           <div className="max-w-[110px] truncate text-[11px] font-medium tracking-[0.18em] text-blue-200/70 uppercase">
@@ -53,7 +53,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
               isPaused ? "text-white/50" : "text-white/90"
             }`}
           >
-            {formatCountdown(remainingSeconds)}
+            {formatDuration(remainingSeconds)}
           </div>
 
           <div className="mt-1.5 flex items-center gap-1 text-xs text-blue-100/80">
@@ -76,7 +76,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
         <button
           type="button"
           onClick={() => onAddMinute(timer.id)}
-          className="h-9 justify-self-end rounded-full border border-white/10 bg-white/10 px-3.5 text-xs font-medium text-blue-100 shadow-inner transition hover:bg-white/20"
+          className="h-9 cursor-pointer justify-self-end rounded-full border border-white/10 bg-white/10 px-3.5 text-xs font-medium text-blue-100 shadow-inner transition hover:bg-white/20"
         >
           +1:00
         </button>
@@ -85,7 +85,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
           type="button"
           aria-label={isPaused ? "Resume timer" : "Pause timer"}
           onClick={() => (isPaused ? onResume(timer.id) : onPause(timer.id))}
-          className="flex h-[54px] w-[54px] items-center justify-center rounded-full border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 transition hover:opacity-90"
+          className="flex h-[54px] w-[54px] cursor-pointer items-center justify-center rounded-full border border-white/20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 transition hover:opacity-90"
         >
           {isPaused ? (
             <Play className="h-[22px] w-[22px]" fill="currentColor" />
@@ -98,7 +98,7 @@ const TimerDetail = ({ timer, now, hour12, onAddMinute, onResume, onPause, onDel
           type="button"
           aria-label="Delete timer"
           onClick={() => onDelete(timer.id)}
-          className={`flex h-9 w-9 items-center justify-center justify-self-start rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20`}
+          className="flex h-9 w-9 cursor-pointer items-center justify-center justify-self-start rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20"
         >
           <X className="h-4 w-4" />
         </button>

@@ -45,18 +45,6 @@ func (n *NotificationService) ServiceStartup(ctx context.Context, opts applicati
 		return fmt.Errorf("error starting notifier: %w", err)
 	}
 
-	authorized, err := n.notifier.CheckNotificationAuthorization()
-	if err != nil {
-		n.logger.Error("error checking notification authorization", "err", err)
-	}
-
-	if !authorized {
-		authorized, err = n.notifier.RequestNotificationAuthorization()
-		if err != nil {
-			n.logger.Error("error requesting notification authorization", "err", err)
-		}
-	}
-
 	n.notifier.OnNotificationResponse(func(result notifications.NotificationResult) {
 		if result.Error != nil {
 			n.logger.Error("notification response error", "err", result.Error)
@@ -78,6 +66,10 @@ func (n *NotificationService) ServiceStartup(ctx context.Context, opts applicati
 			return
 		}
 	})
+
+	// don't hold up app starting waiting for the user to answer
+	// the OS prompt in mac
+	go n.ensureAuthorization()
 
 	return nil
 }
@@ -123,6 +115,23 @@ func (n *NotificationService) SendTimerCompletedNotification(timer *models.Timer
 
 func (n *NotificationService) ServiceShutdown() error {
 	return n.notifier.ServiceShutdown()
+}
+
+func (n *NotificationService) ensureAuthorization() {
+	authorized, err := n.notifier.CheckNotificationAuthorization()
+	if err != nil {
+		n.logger.Error("error checking notification authorization", "err", err)
+	}
+
+	if authorized {
+		return
+	}
+
+	authorized, err = n.notifier.RequestNotificationAuthorization()
+	if err != nil {
+		n.logger.Error("error requesting notification authorization", "err", err)
+	}
+
 }
 
 func getTimerSound() *notifications.NotificationSound {

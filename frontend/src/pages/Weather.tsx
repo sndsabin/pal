@@ -102,7 +102,7 @@ const Weather = () => {
               await onRefreshWeather(true);
               setIsRefreshing(false);
             }}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20 disabled:opacity-60"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 text-white shadow-inner transition hover:bg-white/20 disabled:opacity-60"
           >
             <RefreshCcw className={`h-[13px] w-[13px] ${isRefreshing ? "animate-spin" : ""}`} />
           </button>

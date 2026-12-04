@@ -26,7 +26,7 @@ func NewUserService(logger *logging.Logger, upRepo repositories.UserPreferenceRe
 }
 
 func (up *UserPreferenceService) GetUserPreference() (*models.UserPreference, error) {
-	// user preference table has only one row as of now.
+	// user preference table will have only one row.
 	userPreference, err := up.userPreferenceRepository.GetById(1)
 	if err != nil {
 		up.logger.Error("error fetching user preference", "err", err)

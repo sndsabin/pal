@@ -59,7 +59,7 @@ const Header = ({ homeLocation, currentWeather }: Props) => {
           onClick={() => {
             navigate("/add");
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 shadow-inner transition hover:bg-white/20"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 shadow-inner transition hover:bg-white/20"
           title="Add City"
         >
           <Plus className="h-4 w-4 text-white" />
@@ -69,7 +69,7 @@ const Header = ({ homeLocation, currentWeather }: Props) => {
           onClick={() => {
             navigate("/settings");
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/10 shadow-inner transition hover:bg-white/20"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 shadow-inner transition hover:bg-white/20"
           title="Settings"
         >
           <Settings className="h-4 w-4 text-white" />
