@@ -32,8 +32,10 @@ import {
 } from "./constants";
 
 import type { Timer } from "./types";
+import { GetAppInfo } from "../bindings/pal/backend/services/applicationinfoservice";
 
 export const api = {
+  getAppInfo: GetAppInfo,
   searchLocation: SearchLocation,
   getHomeLocation: GetHomeLocation,
   upsertHomeLocation: UpsertHomeLocation,
