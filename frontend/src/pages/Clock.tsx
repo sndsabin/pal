@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 
 import EmptyLocation from "../components/EmptyLocation";
@@ -11,9 +11,9 @@ import type {
   TemperatureFormat,
   TimeFormat,
   TrackedLocation,
-  TrackedLocationSelectOption,
   WeatherData,
 } from "../types";
+import { TimeFormatOption } from "../constants";
 
 export interface HomeOutletContext {
   homeLocation: HomeLocation | null;
@@ -34,28 +34,15 @@ const Clock = () => {
     trackedLocations,
     isLocationLoading,
     weatherData,
+    timeFormat,
     temperatureFormat,
     onTrackedLocationDelete,
   } = useOutletContext<HomeOutletContext>();
   const [isConverterExpanded, setIsConverterExpanded] = useState(false);
-  const [trackedLocationSelectOptions, setTrackedLocationSelectOptions] = useState<
-    TrackedLocationSelectOption[]
-  >([]);
 
   const handleTimeConverterBarToggleAction = () => {
     setIsConverterExpanded((current) => !current);
   };
-
-  useEffect(() => {
-    const options = trackedLocations.map((location) => {
-      return {
-        name: location.name,
-        countryFlag: location.countryFlag,
-        timezone: location.timezone,
-      };
-    });
-    setTrackedLocationSelectOptions(options);
-  }, [trackedLocations]);
 
   const hasHomeLocation = !isLocationLoading && homeLocation;
   const hasTrackedLocation = !isLocationLoading && trackedLocations;
@@ -86,8 +73,9 @@ const Clock = () => {
 
       {showTimeConverter && (
         <TimeConverter
-          locationSelectOptions={trackedLocationSelectOptions}
+          hour12={timeFormat == TimeFormatOption.TimeFormat12Hour}
           homeLocation={homeLocation}
+          trackedLocations={trackedLocations}
         />
       )}
 

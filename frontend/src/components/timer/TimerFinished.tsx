@@ -36,7 +36,7 @@ const TimerFinished = ({
 
         <div
           role="timer"
-          aria-label={`${formatDuration(nowInSeconds - finishedAt, false)} over`}
+          aria-label={`${formatDuration(nowInSeconds - finishedAt)} over`}
           className="mt-2 text-2xl leading-none font-light text-amber-300 tabular-nums"
         >
           +{formatDuration(nowInSeconds - finishedAt)}
