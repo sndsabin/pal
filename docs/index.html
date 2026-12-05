@@ -1,341 +1,276 @@
 <!doctype html>
-
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="pal is a system tray app with world clocks, weather, a time converter and a quick timer for the cities and people you care about."
+      content="pal keeps the time and weather of the places your people are in your menu bar or tray, with a time converter and a timer."
     />
-    <link rel="icon" type="image/png" href="/images/logo.png" />
-
-    <title>pal — a system tray app</title>
+    <title>pal: every time zone you care about, at a glance</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Noto+Serif+Devanagari:wght@500&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/features.css" />
   </head>
 
   <body>
-    <div class="page">
-      <div class="hero-glow" aria-hidden="true"></div>
+    <header class="site-header container">
+      <a href="#top" class="brand">
+        <img src="images/logo.png" alt="" />
+        pal
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+      </nav>
+    </header>
 
-      <div class="page-content">
-        <section class="hero container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <div class="logo-wrap">
-                <img src="/images/logo.png" alt="pal logo" class="logo" />
-              </div>
+    <main>
+      <section id="top" class="hero container">
+        <div class="hero-copy">
+          <div class="hero-name">
+            <span class="devanagari" lang="ne">पल</span>
+            <span class="meaning">/pal/ — Nepali for “a moment in time”</span>
+          </div>
 
-              <div class="nepali-title">पल</div>
+          <h1>Every time zone you care about, at a glance.</h1>
 
-              <p class="nepali-description">Nepali for "a moment in time"</p>
+          <p class="hero-pitch">
+            See the time and weather wherever your people are, and plan calls
+            without the mental math, right from your menu bar or tray.
+          </p>
 
-              <h1 class="brand-title">pal</h1>
+          <div class="hero-actions">
+            <a
+              id="hero-download"
+              href="https://github.com/sndsabin/pal/releases/latest"
+              class="button-primary"
+            >
+              <span id="hero-download-icon" aria-hidden="true"></span>
+              <span id="hero-download-label">Download pal</span>
+            </a>
+            <a href="#features" class="text-link">See features ↓</a>
+          </div>
 
-              <p class="hero-description">
-                A system tray app that keeps the cities and people you care
-                about at a glance, always in sync. World clocks, live weather, a
-                time converter and a timer, one click from your menu bar.
-              </p>
+          <p class="hero-note">
+            Free and open source.<br />
+            <span id="hero-unsigned-note">
+              Builds aren’t signed yet, so macOS will ask once:
+              <a href="#first-launch">here’s how to open it</a>.
+            </span>
+          </p>
+        </div>
 
-              <div class="hero-actions">
-                <a
-                  id="hero-download-btn"
-                  href="#download"
-                  class="download-button primary-button"
-                >
-                  <span id="hero-os-icon"></span>
-                  Download pal
-                </a>
+        <div class="hero-shot">
+          <img
+            src="images/app.png"
+            width="399"
+            height="520"
+            alt="pal’s Clocks tab showing Nepal, Shenzhen and Halifax with their local times and weather"
+          />
+        </div>
+      </section>
 
-                <a href="#features" class="download-button secondary-button">
-                  See features
-                  <span class="arrow">↓</span>
-                </a>
-              </div>
+      <section id="features" class="features container">
+        <h2>Four things, one click away</h2>
 
-              <div class="security-notice">
-                <svg
-                  class="warning-icon"
-                  viewBox="0 0 20 20"
-                  aria-hidden="true"
-                >
+        <div class="feature-grid">
+          <figure class="feature">
+            <img
+              src="images/app.png"
+              width="399"
+              height="520"
+              alt="Clocks tab"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Clocks</strong>
+              <span
+                >Local time, date and weather for each city, and how far ahead
+                or behind it is.</span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="feature">
+            <img
+              src="images/weather.png"
+              width="397"
+              height="519"
+              alt="Weather tab"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Weather</strong>
+              <span
+                >Feels-like and an hourly forecast for home, current conditions
+                everywhere else.</span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="feature">
+            <img
+              src="images/time-converter.png"
+              width="393"
+              height="519"
+              alt="Time converter"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Time converter</strong>
+              <span
+                >Pick a date, time and city; see it everywhere else. Daylight
+                saving included.</span
+              >
+            </figcaption>
+          </figure>
+
+          <figure class="feature">
+            <img
+              src="images/timer.png"
+              width="397"
+              height="519"
+              alt="Timer tab"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Timer</strong>
+              <span
+                >A countdown with an optional label and sound, without opening
+                another app.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="download" class="download">
+        <div class="download-inner container">
+          <div class="download-head">
+            <h2>Get pal</h2>
+            <p>
+              <span id="release-version" hidden></span>
+              Free and open source ·
+              <a href="https://github.com/sndsabin/pal/releases"
+                >All releases ↗</a
+              >
+            </p>
+          </div>
+
+          <div class="platform-grid">
+            <div class="platform detected" data-os="mac">
+              <div class="platform-name">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
-                    fill-rule="evenodd"
-                    d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
-                    clip-rule="evenodd"
-                  ></path>
-                </svg>
-
-                <span>
-                  Unsigned release: macOS might display a security prompt.
-                  <a href="#first-launch-notes">More info ↓</a>
-                </span>
-              </div>
-            </div>
-
-            <div class="app-preview-wrap">
-              <div class="app-preview-glow"></div>
-
-              <img src="/images/app.png" alt="app-home" class="app-preview" />
-            </div>
-          </div>
-        </section>
-
-        <section id="features" class="features container">
-          <div class="features-heading">
-            <p class="features-eyebrow">What's inside</p>
-            <h2 class="features-title">
-              Everything time-related, in your tray
-            </h2>
-          </div>
-
-          <!-- Clocks -->
-          <div class="feature-row">
-            <div class="feature-copy">
-              <span class="feature-tag">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-                Clocks
-              </span>
-              <h3>See where everyone is, at a glance</h3>
-              <p>
-                Add the cities that matter and pal shows each one's local time,
-                date and current weather, plus exactly how far ahead or behind
-                it is from home.
-              </p>
-            </div>
-
-            <div class="feature-shot">
-              <img src="/images/app.png" alt="clock tab" loading="lazy" />
-            </div>
-          </div>
-
-          <!-- Weather -->
-          <div class="feature-row reverse">
-            <div class="feature-copy">
-              <span class="feature-tag">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9H7Z"
+                    d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25C11.88 5.02 13.69 3.18 15.74 3c.28 2.58-2.34 4.5-3.71 4.25Z"
                   />
                 </svg>
-                Weather
-              </span>
-              <h3>Weather for every place you track</h3>
-              <p>
-                A detailed view of your home city with the current temperature,
-                feels-like reading and a scrollable hourly forecast, followed by
-                conditions for all your other locations.
-              </p>
-            </div>
-
-            <div class="feature-shot">
-              <img src="images/weather.png" alt="Weather tab" loading="lazy" />
-            </div>
-          </div>
-
-          <!-- Time converter -->
-          <div class="feature-row">
-            <div class="feature-copy">
-              <span class="feature-tag">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 8h13l-3-3M20 16H7l3 3" />
-                </svg>
-                Time Converter
-              </span>
-              <h3>Plan the call without the mental math</h3>
-              <p>
-                Pick a date, a time and a city, and instantly see what time it
-                will be in your other locations. Daylight saving changes are
-                handled for you.
-              </p>
-            </div>
-
-            <div class="feature-shot">
-              <img
-                src="images/time-converter.png"
-                alt="Time Converter"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <!-- Timer -->
-          <div class="feature-row reverse">
-            <div class="feature-copy">
-              <span class="feature-tag">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="13" r="8" />
-                  <path d="M12 9v4l2 2M9 2h6" />
-                </svg>
-                Timer
-              </span>
-              <h3>A quick timer, right where you are</h3>
-              <p>
-                Start a countdown without opening another app. The progress ring
-                and the exact time the alarm will ring keep you on track.
-              </p>
-            </div>
-
-            <div class="feature-shot">
-              <img src="images/timer.png" alt="Timer tab" loading="lazy" />
-            </div>
-          </div>
-        </section>
-
-        <section id="download" class="download-section container">
-          <div class="download-card">
-            <div class="download-heading">
-              <p>Get pal</p>
-            </div>
-
-            <div class="download-buttons" id="download-buttons"></div>
-
-            <div class="launch-warning">
-              <div class="warning-content">
-                <div class="warning-symbol">
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path
-                      fill-rule="evenodd"
-                      d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </div>
-
-                <div>
-                  <div class="warning-heading">
-                    <h3>First launch</h3>
-
-                    <span class="unsigned-badge"> Unsigned </span>
-                  </div>
-
-                  <p class="warning-description">
-                    Releases are currently unsigned, so your operating system
-                    may ask you to approve pal the first time you open it.
-                  </p>
-                </div>
+                macOS
               </div>
+              <a
+                id="download-mac"
+                href="https://github.com/sndsabin/pal/releases/latest"
+                class="platform-button"
+                >Download for Mac</a
+              >
+              <a href="#first-launch" class="platform-note"
+                >First time opening it? Read this</a
+              >
+            </div>
 
-              <div id="first-launch-notes" class="launch-notes">
-                <div class="platform-card">
-                  <div class="platform-heading">
-                    <div class="platform-icon">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                          d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25C11.88 5.02 13.69 3.18 15.74 3c.28 2.58-2.34 4.5-3.71 4.25Z"
-                        />
-                      </svg>
-                    </div>
-
-                    <div>
-                      <h4>macOS</h4>
-                      <p>First launch</p>
-                    </div>
-                  </div>
-
-                  <p class="platform-description">
-                    macOS may block the app stating it
-                    <em>
-                      “cannot be opened because it is from an unidentified
-                      developer.”
-                    </em>
-                  </p>
-
-                  <div class="run-instructions">
-                    <p class="instructions-label">How to run</p>
-
-                    <ol>
-                      <li>
-                        <span>1.</span>
-                        <span>
-                          Open
-                          <strong>
-                            System Settings → Privacy &amp; Security </strong
-                          >.
-                        </span>
-                      </li>
-
-                      <li>
-                        <span>2.</span>
-                        <span>
-                          Scroll down to the
-                          <strong>Security</strong>
-                          section.
-                        </span>
-                      </li>
-
-                      <li>
-                        <span>3.</span>
-                        <span>
-                          Find the notification for
-                          <strong>pal</strong>
-                          and click
-                          <strong>Open Anyway</strong>.
-                        </span>
-                      </li>
-
-                      <li>
-                        <span>4.</span>
-                        <span>
-                          Enter your password or use Touch ID to confirm.
-                        </span>
-                      </li>
-                    </ol>
-
-                    <a
-                      href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="platform-guide"
-                    >
-                      Apple guide
-                      <span>↗</span>
-                    </a>
-                  </div>
-                </div>
+            <div class="platform" data-os="windows">
+              <div class="platform-name">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M3 5.5 10.8 4.4v7.3H3V5.5Zm8.8-1.25L21 3v8.7h-9.2V4.25ZM3 12.3h7.8v7.3L3 18.5v-6.2Zm8.8 0H21V21l-9.2-1.3v-7.4Z"
+                  />
+                </svg>
+                Windows
               </div>
+              <a
+                id="download-windows"
+                href="https://apps.microsoft.com/detail/9pdqpbgn6d3t"
+                class="platform-button"
+                >Get it from the Microsoft Store</a
+              >
+              <span class="platform-note">Updates install automatically</span>
+            </div>
+
+            <div class="platform" data-os="linux">
+              <div class="platform-name">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="m7 9 3 3-3 3M12 15h5" />
+                </svg>
+                Linux
+              </div>
+              <a
+                id="download-linux"
+                href="https://github.com/sndsabin/pal/releases/latest"
+                class="platform-button"
+                >Download for Linux</a
+              >
+              <span class="platform-note">Debian, Ubuntu and derivatives</span>
             </div>
           </div>
-        </section>
 
-        <footer class="site-footer container">
-          <p>pal</p>
+          <div id="first-launch" class="first-launch">
+            <div>
+              <h3>Opening it the first time on a Mac</h3>
+              <p>
+                pal isn’t signed with an Apple developer certificate yet, so
+                macOS says it’s from an unidentified developer.
+                <a
+                  href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac"
+                  >Apple’s guide ↗</a
+                >
+              </p>
+            </div>
+            <ol>
+              <li>Open System Settings → Privacy &amp; Security.</li>
+              <li>Scroll to Security and find the message about pal.</li>
+              <li>
+                Click <strong>Open Anyway</strong>, then confirm with your
+                password or Touch ID.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
 
-          <a
-            href="https://github.com/sndsabin/pal"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="pal on GitHub"
-            class="github-link"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
-              />
-            </svg>
-          </a>
-        </footer>
-      </div>
-    </div>
+    <footer class="site-footer container">
+      <a
+        href="https://github.com/sndsabin/pal"
+        target="_blank"
+        class="github-link"
+        aria-label="pal on GitHub"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+          />
+        </svg>
+      </a>
+    </footer>
 
     <script type="text/javascript">
-      document.addEventListener("DOMContentLoaded", () => {
-        const APP_VERSION = "__APP_VERSION__";
-
+      (function () {
         const userAgent = navigator.userAgent.toLowerCase();
         const platform = navigator.platform.toLowerCase();
 
@@ -352,106 +287,76 @@
           userOS = "mac";
         }
 
-        const osData = {
-          mac: {
-            label: "Download for macOS",
-            extLabel: "macOS (.dmg)",
-            link: "",
-            icon: `
-          <svg
-            viewBox="0 0 24 24"
-            class="os-icon"
-            aria-hidden="true"
-          >
-            <path
-              d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25C11.88 5.02 13.69 3.18 15.74 3c.28 2.58-2.34 4.5-3.71 4.25Z"
-            />
-          </svg>
-        `,
-          },
-
-          windows: {
-            label: "Download for Windows",
-            extLabel: "Windows (.exe)",
-            link: "",
-            icon: `
-          <svg
-            viewBox="0 0 24 24"
-            class="os-icon"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 5.5 10.8 4.4v7.3H3V5.5Zm8.8-1.25L21 3v8.7h-9.2V4.25ZM3 12.3h7.8v7.3L3 18.5v-6.2Zm8.8 0H21V21l-9.2-1.3v-7.4Z"
-            />
-          </svg>
-        `,
-          },
-
-          linux: {
-            label: "Download for Linux",
-            extLabel: "Linux (.deb)",
-            link: "",
-            icon: `
-          <svg
-            viewBox="0 0 24 24"
-            class="os-icon os-icon-stroke"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="3" />
-            <path d="m7 9 3 3-3 3M12 15h5" />
-          </svg>
-        `,
-          },
+        const icons = {
+          mac: document.querySelector('[data-os="mac"] svg'),
+          windows: document.querySelector('[data-os="windows"] svg'),
+          linux: document.querySelector('[data-os="linux"] svg'),
         };
 
+        const labels = {
+          mac: "Download for macOS",
+          windows: "Get it from the Microsoft Store",
+          linux: "Download for Linux",
+        };
+
+        const links = {
+          mac: document.getElementById("download-mac"),
+          windows: document.getElementById("download-windows"),
+          linux: document.getElementById("download-linux"),
+        };
+
+        const heroButton = document.getElementById("hero-download");
+        const heroIcon = document.getElementById("hero-download-icon");
+        const heroLabel = document.getElementById("hero-download-label");
+        const unsignedNote = document.getElementById("hero-unsigned-note");
+
+        function updateHero() {
+          heroButton.href = links[userOS].href;
+          heroLabel.textContent = labels[userOS];
+          heroIcon.innerHTML = "";
+          heroIcon.appendChild(icons[userOS].cloneNode(true));
+        }
+
+        // Highlight the visitor's platform card.
+        document.querySelectorAll(".platform").forEach(function (card) {
+          card.classList.toggle(
+            "detected",
+            card.getAttribute("data-os") === userOS,
+          );
+        });
+
+        // The unsigned-build note only applies to macOS.
+        if (userOS !== "mac") {
+          unsignedNote.hidden = true;
+        }
+
+        updateHero();
+
+        // assets.json is written by the Pages workflow from the latest release.
         fetch("assets.json")
-          .then((response) => response.json())
-          .then((data) => {
-            osData.mac.link = data.mac;
-            osData.windows.link = data.windows;
-            osData.linux.link = data.linux;
-
-            populateMainDownloadButton();
-            populateOtherDownloadButtons();
+          .then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            return response.json();
           })
-          .catch((err) => {
-            console.log("Error fetching assets json: ", err);
+          .then(function (data) {
+            if (data.mac) links.mac.href = data.mac;
+            if (data.windows) links.windows.href = data.windows;
+            if (data.linux) links.linux.href = data.linux;
+
+            if (data.version) {
+              // show release version
+              const versionElement = document.getElementById("release-version");
+              version.textContent =
+                "Version " + data.version.replace(/^v/, "") + " · ";
+              version.hidden = false;
+            }
+
+            updateHero();
+          })
+          .catch(function (err) {
+            console.log("Could not load assets.json:", err);
           });
-
-        function populateMainDownloadButton() {
-          const heroBtn = document.getElementById("hero-download-btn");
-          const heroIconContainer = document.getElementById("hero-os-icon");
-
-          if (heroBtn && heroIconContainer) {
-            heroIconContainer.innerHTML = osData[userOS].icon;
-            heroBtn.href = osData[userOS].link;
-          }
-        }
-
-        function populateOtherDownloadButtons() {
-          const container = document.getElementById("download-buttons");
-
-          if (!container) return;
-
-          container.innerHTML = Object.entries(osData)
-            .map(([key, item]) => {
-              const isDetected = key === userOS;
-
-              return `
-            <a
-              href="${item.link}"
-              data-os="${key}"
-              class="platform-download-button${isDetected ? " detected" : ""}"
-              download
-            >
-              ${item.icon}
-              <span>${item.extLabel}</span>
-            </a>
-          `;
-            })
-            .join("");
-        }
-      });
+      })();
     </script>
   </body>
 </html>
