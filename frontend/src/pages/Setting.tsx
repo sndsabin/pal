@@ -69,7 +69,7 @@ const Setting = () => {
   };
 
   const handleReportIssue = () => {
-    const REPORT_ISSUE_URL = "https://github.com/sndsabin/pal/issues/new";
+    const REPORT_ISSUE_URL = "https://github.com/sndsabin/pal/issues/";
     api.openUrl(REPORT_ISSUE_URL).catch(reportError);
   };
 
