@@ -52,19 +52,25 @@ export const api = {
   addDuration: AddDuration,
   deleteTimer: DeleteTimer,
   onWindowsShown: (handler: () => void) => {
-    Events.On(WINDOW_SHOW_EVENT, handler);
+    Events.On(WINDOW_SHOW_EVENT, () => {
+      handler();
+    });
 
     // cleanup
     return () => Events.Off(WINDOW_SHOW_EVENT);
   },
   onWindowsHidden: (handler: () => void) => {
-    Events.On(WINDOW_HIDE_EVENT, handler);
+    Events.On(WINDOW_HIDE_EVENT, () => {
+      handler();
+    });
 
     // cleanup
     return () => Events.Off(WINDOW_HIDE_EVENT);
   },
   onWeatherRefreshed: (handler: () => void) => {
-    const unsubscribe = Events.On(WEATHER_REFRESHED_EVENT, handler);
+    const unsubscribe = Events.On(WEATHER_REFRESHED_EVENT, () => {
+      handler();
+    });
 
     // cleanup
     return unsubscribe;

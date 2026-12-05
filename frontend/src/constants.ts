@@ -17,6 +17,8 @@ export const TONE_SKY = "sky";
 export const TONE_BLUE = "blue";
 export const TONE_AMBER = "amber";
 
+export const KEY_ENTER = "Enter";
+
 export { SearchType as LocationType } from "../bindings/pal/backend/database/models";
 export {
   TimeFormat as TimeFormatOption,

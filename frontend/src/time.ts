@@ -46,13 +46,15 @@ export const getTimeDifference = (timezone: string, referenceTimezone: string) =
     : `${hours} hour${hours === 1 ? "" : "s"} behind`;
 };
 
-export const convertTime = (
+export const convertDateTime = (
   date: string,
   time: string,
   fromTimezone: string,
   toTimeZone: string,
 ) => {
-  const source = DateTime.fromFormat(`${date} ${time}`, "yyyy-MM-dd HH:mm", { zone: fromTimezone });
+  const source = DateTime.fromFormat(`${date} ${time}`, "yyyy-MM-dd H:mm", {
+    zone: fromTimezone,
+  });
 
   if (!source.isValid) {
     return null;
@@ -90,7 +92,7 @@ export const formatTimeAgo = (timestamp: string) => {
 
 export const zeroPad = (val: number) => String(val).padStart(2, "0");
 
-export const formatDuration = (s: number, padMinutes = true) => {
+export const formatDuration = (s: number) => {
   // clamp to zero if s is negative.
   const totalSeconds = Math.max(0, Math.floor(s));
 
@@ -105,4 +107,25 @@ export const formatDuration = (s: number, padMinutes = true) => {
 
 export const formatClockTime = (s: number, hour12: boolean) => {
   return DateTime.fromSeconds(s).toFormat(hour12 ? "h:mm a" : "HH:mm");
+};
+
+export const toTimeString = (minutes: number) => {
+  return `${zeroPad(Math.floor(minutes / 60))}:${zeroPad(minutes % 60)}`;
+};
+
+export const toMinutes = (time: string) => {
+  const [hours, minutes] = time.split(":").map(Number);
+
+  if (
+    Number.isNaN(hours) ||
+    Number.isNaN(minutes) ||
+    hours < 0 ||
+    hours > 23 ||
+    minutes < 0 ||
+    minutes > 59
+  ) {
+    return null;
+  }
+
+  return hours * 60 + minutes;
 };

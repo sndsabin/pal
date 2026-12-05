@@ -13,12 +13,6 @@ export interface TrackedLocation {
   timezone: string;
 }
 
-export interface TrackedLocationSelectOption {
-  name: string;
-  countryFlag: string;
-  timezone: string;
-}
-
 export interface HomeLocation {
   id: number;
   name: string;
