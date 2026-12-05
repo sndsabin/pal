@@ -20,6 +20,7 @@ const Setting = () => {
   const [query, setQuery] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<ErrorState | null>(null);
+  const [appVersion, setAppVersion] = useState<string | null>(null);
   const [userPreference, setUserPrefrence] = useState<UserPreference | null>(null);
 
   const [selectedLocation, setSelectedLocation] = useState<LocationSearchResult | null>(null);
@@ -89,6 +90,15 @@ const Setting = () => {
         }
       })
       .catch(reportError);
+
+    api
+      .getAppInfo()
+      .then((appInfo) => {
+        if (appInfo.version) {
+          setAppVersion(appInfo.version);
+        }
+      })
+      .catch(reportError);
   }, []);
 
   return (
@@ -96,16 +106,24 @@ const Setting = () => {
       {error && <ErrorCard key={error.id} message={error.message} />}
 
       <div className="mb-6 flex shrink-0 items-center justify-between">
-        <button
-          onClick={() => navigate("/")}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
-        >
-          <ArrowLeft className="h-4 w-4 text-white" />
-        </button>
+        <div className="w-12">
+          <button
+            onClick={() => navigate("/")}
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/10 transition hover:bg-white/20"
+          >
+            <ArrowLeft className="h-4 w-4 text-white" />
+          </button>
+        </div>
 
         <h2 className="text-base font-medium text-white">Settings</h2>
 
-        <div className="w-8" />
+        <div className="flex w-12 justify-end">
+          {appVersion && (
+            <span className="text-[11px] text-blue-200/60" title={`Version: ${appVersion}`}>
+              v{appVersion}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="min-h-0 flex-1 space-y-4">
