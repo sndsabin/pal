@@ -58,7 +58,7 @@ const TimeConverter = ({ hour12, homeLocation, trackedLocations }: Props) => {
   const handleTimeChange = (value: string) => {
     const parsed = toMinutes(value);
 
-    if (parsed) {
+    if (parsed !== null) {
       setMinutes(parsed);
     }
   };
