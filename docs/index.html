@@ -346,9 +346,9 @@
             if (data.version) {
               // show release version
               const versionElement = document.getElementById("release-version");
-              version.textContent =
+              versionElement.textContent =
                 "Version " + data.version.replace(/^v/, "") + " · ";
-              version.hidden = false;
+              versionElement.hidden = false;
             }
 
             updateHero();
